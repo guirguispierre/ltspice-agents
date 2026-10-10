@@ -1,0 +1,5 @@
+mcp>=1.4
+
+[dev]
+pytest>=7
+pytest-timeout

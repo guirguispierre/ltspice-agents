@@ -1,0 +1,9 @@
+RC lowpass — stepped resistor sweep
+V1 in 0 PULSE(0 5 0 1n 1n 0.5m 1m)
+R1 in out {Rval}
+C1 out 0 100n
+.param Rval=1k
+.step param Rval list 1k 10k 100k
+.tran 0.01m 2m
+.meas tran t_rise TRIG v(out) VAL=0.5 RISE=1 TARG v(out) VAL=4.5 RISE=1
+.end

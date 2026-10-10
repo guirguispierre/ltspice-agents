@@ -1,0 +1,2 @@
+[console_scripts]
+ltspice-agents = ltspice_agents.cli:main

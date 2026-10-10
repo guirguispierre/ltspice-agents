@@ -1,0 +1,9 @@
+RC lowpass — step response
+V1 in 0 PWL(0 0 1n 5)
+R1 in out {Rval}
+C1 out 0 {Cval}
+.param Rval=1k Cval=100n
+.tran 0.01m 2m
+.meas tran t90 TRIG v(out) VAL=0.45 RISE=1 TARG v(out) VAL=4.5 RISE=1
+.meas tran max_out MAX v(out)
+.end
