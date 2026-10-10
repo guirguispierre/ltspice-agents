@@ -12,7 +12,7 @@ import os
 import sys
 
 from . import __version__, PACKAGE_NAME
-from .contracts import ToolError, fail
+from .contracts import ToolError, fail, ok
 from .engines import discover_engines
 from .session import Session
 from . import workflows as wf
@@ -127,11 +127,11 @@ def main(argv: list[str] | None = None) -> int:
         if args.cmd == "status":
             return _emit(wf.wf_status(sess))
         if args.cmd == "engines":
-            return _emit({"engines": [
+            return _emit(ok({"engines": [
                 {"id": e.id, "name": e.name, "available": e.available,
                  "path": e.path, "version": e.version,
                  "supports": e.supports, "reason": e.reason}
-                for e in discover_engines()]})
+                for e in discover_engines()]}))
         if args.cmd == "open":
             return _emit(wf.wf_open_design(sess, args.path))
         if args.cmd == "content":
