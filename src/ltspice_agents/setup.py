@@ -235,14 +235,15 @@ def _write_toml_entry(cfg: str) -> None:
         f.write(block)
 
 
-def _skill_source() -> str:
-    here = os.path.dirname(os.path.dirname(os.path.dirname(__file__)))
-    for cand in (os.path.join(here, "skill-src", SKILL_NAME, "SKILL.md"),
-                 os.path.join(here, "..", "skill-src", SKILL_NAME,
-                              "SKILL.md")):
-        if os.path.isfile(cand):
-            return os.path.abspath(cand)
-    return ""
+def _skill_bytes() -> bytes | None:
+    try:
+        from importlib.resources import files
+        resource = files("ltspice_agents").joinpath("skill/SKILL.md")
+        if resource.is_file():
+            return resource.read_bytes()
+    except (ImportError, ModuleNotFoundError, AttributeError, OSError):
+        pass
+    return None
 
 
 def apply_setup(client_ids: list[str], install_skill: bool = True) -> list[dict]:
@@ -272,13 +273,20 @@ def apply_setup(client_ids: list[str], install_skill: bool = True) -> list[dict]
             done.append({"client": cid, "applied": False,
                          "detail": "already aligned"})
         if install_skill and c.get("skill_dir"):
-            src = _skill_source()
-            if src:
+            skill = _skill_bytes()
+            if skill is not None:
                 dest_dir = os.path.join(c["skill_dir"], SKILL_NAME)
                 os.makedirs(dest_dir, exist_ok=True)
                 dest = os.path.join(dest_dir, "SKILL.md")
-                if not os.path.exists(dest):
-                    shutil.copy2(src, dest)
+                current = None
+                if os.path.isfile(dest):
+                    with open(dest, "rb") as f:
+                        current = f.read()
+                if current != skill:
+                    if os.path.isfile(dest):
+                        shutil.copy2(dest, dest + f".bak-{int(time.time())}")
+                    with open(dest, "wb") as f:
+                        f.write(skill)
                     done.append({"client": cid, "applied": True,
                                  "detail": f"installed skill → {dest}"})
     return done

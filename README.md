@@ -1,5 +1,9 @@
 # ltspice-agents
 
+[![CI](https://github.com/guirguispierre/ltspice-agents/actions/workflows/ci.yml/badge.svg)](https://github.com/guirguispierre/ltspice-agents/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Python](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
+
 **Open-source LTspice-style circuit simulation for agents — one CLI and MCP
 server, ngspice-backed.**
 
@@ -13,11 +17,14 @@ LTspice decks. No proprietary components required.
 ## Quick start
 
 ```bash
-pip install ltspice-agents        # or: pipx install ltspice-agents
+pip install 'git+https://github.com/guirguispierre/ltspice-agents.git'
 ltspice-agents doctor             # what engines + agents are present?
 ltspice-agents setup --dry-run    # show planned MCP registrations
 ltspice-agents setup --yes        # register (additive, backed up)
 ```
+
+A PyPI package is planned; once published, `pip install ltspice-agents` (or
+`pipx install ltspice-agents`) will be the preferred installation path.
 
 With no MCP client, use the CLI directly — every command prints the same
 JSON envelope the MCP tools return:
@@ -105,6 +112,30 @@ path for native LTspice semantics.
   `get_raw_info` reports the layout it chose.
 - ngspice has no `.step` card — steps are expanded into multiple runs, so
   stepped LTspice decks take step_count × run time.
+
+## Development
+
+From a fresh clone:
+
+```bash
+sudo apt-get update && sudo apt-get install -y ngspice  # Debian/Ubuntu
+python -m venv .venv
+. .venv/bin/activate
+pip install -U pip setuptools wheel
+pip install -e '.[dev]'
+pytest -q
+```
+
+Coding agents should start with
+[`.agents/skills/ltspice-agents-bootstrap/SKILL.md`](.agents/skills/ltspice-agents-bootstrap/SKILL.md);
+it captures the environment setup, validation commands, architecture map, and
+repository guardrails. Human contributors can start with
+[CONTRIBUTING.md](CONTRIBUTING.md).
+
+Security reports are private through
+[SECURITY.md](SECURITY.md). Community expectations are in
+[CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md), and release notes live in
+[CHANGELOG.md](CHANGELOG.md).
 
 ## License
 

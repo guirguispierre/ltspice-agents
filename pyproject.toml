@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,13 +7,21 @@ name = "ltspice-agents"
 version = "0.1.0"
 description = "LTspice-style circuit simulation for agents — one CLI and MCP server, open source, ngspice-backed."
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.10"
 authors = [{ name = "ltspice-agents contributors" }]
 keywords = ["ltspice", "spice", "ngspice", "mcp", "mcp-server", "ai-agents", "circuit-simulation", "eda"]
 classifiers = [
-    "License :: OSI Approved :: MIT License",
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Science/Research",
+    "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
     "Topic :: Scientific/Engineering :: Electronic Design Automation (EDA)",
 ]
 dependencies = [
@@ -21,7 +29,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=7", "pytest-timeout"]
+dev = ["pytest>=7", "pytest-timeout", "build>=1", "twine>=5"]
 
 [project.scripts]
 ltspice-agents = "ltspice_agents.cli:main"
@@ -29,12 +37,13 @@ ltspice-agents = "ltspice_agents.cli:main"
 [project.urls]
 Homepage = "https://github.com/guirguispierre/ltspice-agents"
 Repository = "https://github.com/guirguispierre/ltspice-agents"
+Issues = "https://github.com/guirguispierre/ltspice-agents/issues"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-ltspice_agents = ["reference_docs/*.md"]
+ltspice_agents = ["reference_docs/*.md", "skill/SKILL.md"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

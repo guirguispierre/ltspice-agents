@@ -1,0 +1,32 @@
+name: Bug report
+description: Report incorrect behavior in the CLI, MCP server, parser, or simulation workflow
+title: "bug: "
+labels: [bug]
+body:
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Describe the incorrect behavior and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction
+      description: Commands, minimal netlist/schematic, or MCP calls needed to reproduce it.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: ltspice-agents version, Python version, OS, and ngspice version if relevant.
+      placeholder: "ltspice-agents 0.1.0, Python 3.12, Ubuntu 24.04, ngspice 43"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant output
+      description: Paste relevant JSON output, SPICE log excerpts, or tracebacks. Remove secrets and private paths first.
+      render: shell

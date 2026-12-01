@@ -100,6 +100,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     doc = sub.add_parser("doctor", help="inspect engine + client registrations")
     doc.add_argument("--client", default=None)
+    doc.add_argument("--json", action="store_true",
+                     help="print JSON (default output format)")
 
     st = sub.add_parser("setup", help="register MCP with agents (additive)")
     st.add_argument("--client", action="append", default=[],
@@ -110,6 +112,8 @@ def build_parser() -> argparse.ArgumentParser:
                     help="apply without prompting")
     st.add_argument("--skill", default="true",
                     help="install bundled skill (true/false)")
+    st.add_argument("--json", action="store_true",
+                    help="print JSON (default output format)")
     return p
 
 

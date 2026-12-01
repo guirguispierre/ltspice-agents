@@ -70,7 +70,7 @@ def test_docs_and_doc():
 
 
 def test_doctor():
-    p = _cli("doctor")
+    p = _cli("doctor", "--json")
     d = json.loads(p.stdout)
     assert d["ok"] and "engines" in d["data"]
 
@@ -83,7 +83,7 @@ def test_setup_dry_run(tmp_path, monkeypatch=None):
                PYTHONPATH=os.path.abspath(os.path.join(ROOT, "src")))
     p = subprocess.run(
         [sys.executable, "-m", "ltspice_agents.cli", "setup",
-         "--client", "cursor", "--dry-run"],
+         "--client", "cursor", "--dry-run", "--json"],
         capture_output=True, text=True, env=env)
     plan = json.loads(p.stdout)["data"]["plan"]
     assert any(a["action"] == "write-mcp-entry" for a in plan)
